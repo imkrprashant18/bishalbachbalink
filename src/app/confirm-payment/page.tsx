@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, Suspense } from "react"
 import { ArrowLeft, HelpCircle, ChevronRight, Edit2, ChevronDown } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
@@ -8,7 +8,7 @@ import Image from "next/image"
 import { useSearchParams, useRouter } from "next/navigation"
 import { useUserStore } from "@/store"
 
-export default function OrderSummary() {
+function OrderSummaryContent() {
         const [isLoading, setIsLoading] = useState(false)
         const searchParams = useSearchParams()
         const router = useRouter()
@@ -142,5 +142,13 @@ export default function OrderSummary() {
                                 </Button>
                         </div>
                 </div>
+        )
+}
+
+export default function OrderSummary() {
+        return (
+                <Suspense fallback={<div className="min-h-screen bg-gray-50 flex items-center justify-center">Loading...</div>}>
+                        <OrderSummaryContent />
+                </Suspense>
         )
 }
